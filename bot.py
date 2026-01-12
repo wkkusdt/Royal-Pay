@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
 from aiogram import Bot, Dispatcher, types
 from aiogram.filters import Command
 from redis_client import get_cart, save_cart  # Импорт функций работы с Redis
 
-BOT_TOKEN = "8581959465:AAEzRjSIG0FL3cCXhBCkxml95Te-x7BURMI"
-ADMIN_CHAT_ID = 5596109867  # твой Telegram ID, куда приходят уведомления
+import os
+
+BOT_TOKEN = os.environ.get("BOT_TOKEN")
+ADMIN_CHAT_ID = int(os.environ.get("ADMIN_CHAT_ID"))
+REDIS_HOST = os.environ.get("REDIS_HOST", "localhost")
+REDIS_PORT = int(os.environ.get("REDIS_PORT", 6379))
 
 # ==== ИНИЦИАЛИЗАЦИЯ ====
 bot = Bot(token=BOT_TOKEN)
